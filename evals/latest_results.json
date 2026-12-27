@@ -1,0 +1,334 @@
+{
+  "run_at": "2026-12-25T11:49:41.735Z",
+  "gold_set_20": {
+    "count": 20,
+    "field_f1": 0.87,
+    "decision_accuracy": 0.9,
+    "exact_payable_accuracy": 0.95,
+    "payable_mae_inr": 3,
+    "avg_ocr_ms": 2862,
+    "avg_soap_ms": 0,
+    "avg_adj_ms": 1,
+    "avg_cost_inr": 0,
+    "details": [
+      {
+        "claim_id": "CLM001",
+        "expected_decision": "approve",
+        "got_decision": "approve",
+        "expected_payable": 51300,
+        "got_payable": 51300,
+        "payable_err": 0,
+        "fields_ok": "5/5",
+        "fraud_flags": [],
+        "ocr_ms": 3713,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM002",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 29900,
+        "got_payable": 29900,
+        "payable_err": 0,
+        "fields_ok": "4/5",
+        "fraud_flags": [],
+        "ocr_ms": 3495,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM003",
+        "expected_decision": "partial",
+        "got_decision": "query",
+        "expected_payable": 83767,
+        "got_payable": 83767,
+        "payable_err": 0,
+        "fields_ok": "4/5",
+        "fraud_flags": [
+          "total_mismatch",
+          "name_age_mismatch"
+        ],
+        "ocr_ms": 2875,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM004",
+        "expected_decision": "approve",
+        "got_decision": "approve",
+        "expected_payable": 35700,
+        "got_payable": 35700,
+        "payable_err": 0,
+        "fields_ok": "5/5",
+        "fraud_flags": [],
+        "ocr_ms": 2411,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM005",
+        "expected_decision": "partial",
+        "got_decision": "query",
+        "expected_payable": 33733,
+        "got_payable": 33793,
+        "payable_err": 60,
+        "fields_ok": "3/5",
+        "fraud_flags": [
+          "total_mismatch"
+        ],
+        "ocr_ms": 2487,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM006",
+        "expected_decision": "approve",
+        "got_decision": "approve",
+        "expected_payable": 84400,
+        "got_payable": 84400,
+        "payable_err": 0,
+        "fields_ok": "5/5",
+        "fraud_flags": [],
+        "ocr_ms": 3166,
+        "soap_ms": 1
+      },
+      {
+        "claim_id": "CLM007",
+        "expected_decision": "approve",
+        "got_decision": "approve",
+        "expected_payable": 83900,
+        "got_payable": 83900,
+        "payable_err": 0,
+        "fields_ok": "5/5",
+        "fraud_flags": [],
+        "ocr_ms": 2506,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM008",
+        "expected_decision": "query",
+        "got_decision": "query",
+        "expected_payable": 43743,
+        "got_payable": 43743,
+        "payable_err": 0,
+        "fields_ok": "4/5",
+        "fraud_flags": [
+          "total_mismatch"
+        ],
+        "ocr_ms": 2781,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM009",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 100080,
+        "got_payable": 100080,
+        "payable_err": 0,
+        "fields_ok": "4/5",
+        "fraud_flags": [],
+        "ocr_ms": 3155,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM010",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 44145,
+        "got_payable": 44144,
+        "payable_err": 1,
+        "fields_ok": "5/5",
+        "fraud_flags": [],
+        "ocr_ms": 2429,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM011",
+        "expected_decision": "approve",
+        "got_decision": "approve",
+        "expected_payable": 114500,
+        "got_payable": 114500,
+        "payable_err": 0,
+        "fields_ok": "5/5",
+        "fraud_flags": [],
+        "ocr_ms": 2919,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM012",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 40000,
+        "got_payable": 40000,
+        "payable_err": 0,
+        "fields_ok": "4/5",
+        "fraud_flags": [],
+        "ocr_ms": 2957,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM013",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 24000,
+        "got_payable": 24000,
+        "payable_err": 0,
+        "fields_ok": "5/5",
+        "fraud_flags": [],
+        "ocr_ms": 2633,
+        "soap_ms": 1
+      },
+      {
+        "claim_id": "CLM014",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 56080,
+        "got_payable": 56080,
+        "payable_err": 0,
+        "fields_ok": "4/5",
+        "fraud_flags": [],
+        "ocr_ms": 2601,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM015",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 59845,
+        "got_payable": 59844,
+        "payable_err": 1,
+        "fields_ok": "3/5",
+        "fraud_flags": [],
+        "ocr_ms": 3282,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM016",
+        "expected_decision": "query",
+        "got_decision": "query",
+        "expected_payable": 40000,
+        "got_payable": 40000,
+        "payable_err": 0,
+        "fields_ok": "4/5",
+        "fraud_flags": [
+          "impossible_dates"
+        ],
+        "ocr_ms": 2694,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM017",
+        "expected_decision": "approve",
+        "got_decision": "approve",
+        "expected_payable": 131400,
+        "got_payable": 131400,
+        "payable_err": 0,
+        "fields_ok": "4/5",
+        "fraud_flags": [],
+        "ocr_ms": 2865,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM018",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 24000,
+        "got_payable": 24000,
+        "payable_err": 0,
+        "fields_ok": "5/5",
+        "fraud_flags": [],
+        "ocr_ms": 2452,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM019",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 33522,
+        "got_payable": 33522,
+        "payable_err": 0,
+        "fields_ok": "4/5",
+        "fraud_flags": [],
+        "ocr_ms": 3166,
+        "soap_ms": 0
+      },
+      {
+        "claim_id": "CLM020",
+        "expected_decision": "partial",
+        "got_decision": "partial",
+        "expected_payable": 35000,
+        "got_payable": 35000,
+        "payable_err": 0,
+        "fields_ok": "5/5",
+        "fraud_flags": [],
+        "ocr_ms": 2652,
+        "soap_ms": 0
+      }
+    ]
+  },
+  "m7_6_cases": {
+    "count": 6,
+    "before_m7": {
+      "exact_payable_accuracy": 0.1667,
+      "payable_mae_inr": 3604
+    },
+    "after_m7": {
+      "claim_type_accuracy": 1,
+      "decision_accuracy": 1,
+      "exact_payable_accuracy": 1,
+      "payable_mae_inr": 0
+    },
+    "rows": [
+      {
+        "claim_id": "M7-001",
+        "claim_type": "daycare (exp daycare)",
+        "decision": "approve (exp approve)",
+        "before_m7_payable": 15375,
+        "after_m7_payable": 20000,
+        "expected_payable": 20000,
+        "pass": true
+      },
+      {
+        "claim_id": "M7-002",
+        "claim_type": "inpatient (exp inpatient)",
+        "decision": "partial (exp partial)",
+        "before_m7_payable": 40000,
+        "after_m7_payable": 34000,
+        "expected_payable": 34000,
+        "pass": true
+      },
+      {
+        "claim_id": "M7-003",
+        "claim_type": "daycare (exp daycare)",
+        "decision": "partial (exp partial)",
+        "before_m7_payable": 24000,
+        "after_m7_payable": 21000,
+        "expected_payable": 21000,
+        "pass": true
+      },
+      {
+        "claim_id": "M7-004",
+        "claim_type": "daycare (exp daycare)",
+        "decision": "partial (exp partial)",
+        "before_m7_payable": 33000,
+        "after_m7_payable": 30000,
+        "expected_payable": 30000,
+        "pass": true
+      },
+      {
+        "claim_id": "M7-005",
+        "claim_type": "inpatient (exp inpatient)",
+        "decision": "partial (exp partial)",
+        "before_m7_payable": 40000,
+        "after_m7_payable": 35000,
+        "expected_payable": 35000,
+        "pass": true
+      },
+      {
+        "claim_id": "M7-006",
+        "claim_type": "inpatient (exp inpatient)",
+        "decision": "partial (exp partial)",
+        "before_m7_payable": 15000,
+        "after_m7_payable": 15000,
+        "expected_payable": 15000,
+        "pass": true
+      }
+    ]
+  }
+}

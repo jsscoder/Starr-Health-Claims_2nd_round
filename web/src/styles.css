@@ -1,0 +1,382 @@
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --approve: #15803d;
+  --approve-bg: #dcfce7;
+  --partial: #b45309;
+  --partial-bg: #fef3c7;
+  --reject: #b91c1c;
+  --reject-bg: #fee2e2;
+  --query: #6d28d9;
+  --query-bg: #ede9fe;
+  --daycare: #0369a1;
+  --daycare-bg: #e0f2fe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.topbar {
+  background: #0f172a;
+  color: #fff;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-sub {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn:hover {
+  background: #f8fafc;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: #1e40af;
+}
+
+.btn-success {
+  background: var(--approve);
+  color: #fff;
+  border-color: var(--approve);
+}
+
+.btn-danger {
+  background: var(--reject);
+  color: #fff;
+  border-color: var(--reject);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 24px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.metric-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.card h2,
+.card h3 {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+tbody tr.clickable:hover {
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-approve {
+  background: var(--approve-bg);
+  color: var(--approve);
+}
+.badge-partial {
+  background: var(--partial-bg);
+  color: var(--partial);
+}
+.badge-reject {
+  background: var(--reject-bg);
+  color: var(--reject);
+}
+.badge-query {
+  background: var(--query-bg);
+  color: var(--query);
+}
+.badge-daycare {
+  background: var(--daycare-bg);
+  color: var(--daycare);
+}
+.badge-inpatient {
+  background: #f1f5f9;
+  color: #334155;
+}
+.badge-nonnet {
+  background: #ffedd5;
+  color: #c2410c;
+}
+.badge-net {
+  background: #ecfdf5;
+  color: #047857;
+}
+.badge-fraud {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 1050px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.field-tile {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fafcff;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.field-tile:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.field-label {
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.field-val {
+  font-weight: 600;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.source-link {
+  color: var(--primary);
+  font-size: 11px;
+}
+
+.doc-viewer {
+  position: sticky;
+  top: 16px;
+}
+
+.doc-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.doc-tab {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.doc-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.doc-img-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #1e293b;
+  max-height: 560px;
+  overflow: auto;
+  text-align: center;
+  padding: 8px;
+}
+
+.doc-img-box img {
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.tab {
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.input,
+select,
+textarea {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-msg {
+  padding: 10px 12px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.chat-user {
+  background: var(--primary-soft);
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.chat-bot {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  max-width: 95%;
+}

@@ -1,0 +1,27 @@
+services:
+  starr-claims-copilot:
+    build: .
+    container_name: starr-claims-copilot
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - DATA_DIR=/data
+      - ENABLE_EVAL_HOOK=true
+      - USE_LOCAL_OCR_ONLY=true
+      - OCR_LANGS=eng+hin
+      - SOAP_ENDPOINT=${SOAP_ENDPOINT:-https://d1zpa9eaxy19y4.cloudfront.net/core}
+      - SOAP_USERNAME=${SOAP_USERNAME:-sandbox}
+      - SOAP_PASSWORD=${SOAP_PASSWORD:-starr-sandbox}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - starr_claims_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  starr_claims_data:

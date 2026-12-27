@@ -1,0 +1,254 @@
+[
+  {
+    "claim_id": "M7-001",
+    "description": "Day-care dialysis on 2027-01-10 (same-day, network) — room rent & proportionate deduction waived",
+    "policy": {
+      "policyNumber": "STH2700001",
+      "plan": "SMART",
+      "rawPlan": "SMART",
+      "memberName": "Rohan Deshmukh",
+      "age": 48,
+      "gender": "M",
+      "dateOfBirth": "1978-05-12",
+      "sumInsured": 500000,
+      "firstPolicyStartDate": "2024-01-01"
+    },
+    "network": true,
+    "extracted": {
+      "patient_name": "Rohan Deshmukh",
+      "age": 48,
+      "admission_date": "2027-01-10",
+      "discharge_date": "2027-01-10",
+      "diagnosis": "Chronic kidney disease - Dialysis",
+      "procedure": "Haemodialysis (day-care)",
+      "room_category": "normal",
+      "room_rate_per_day": 8000,
+      "room_days": 1,
+      "mentions_daycare": true,
+      "discharge_text": "Day-care haemodialysis completed in 5 hours.",
+      "line_items": [
+        { "particulars": "Room rent", "amount": 8000 },
+        { "particulars": "Nursing charges", "amount": 4000 },
+        { "particulars": "Doctor visit charges", "amount": 3000 },
+        { "particulars": "Consumables", "amount": 5000 },
+        { "particulars": "Gloves", "amount": 400 }
+      ],
+      "total_billed": 20400
+    },
+    "expected": {
+      "claim_type": "daycare",
+      "decision": "approve",
+      "payable_amount": 20000,
+      "pre_m7_payable": 15375
+    }
+  },
+  {
+    "claim_id": "M7-002",
+    "description": "Inpatient non-network hospital on 2027-02-14 (Family plan) — 15% non-network co-pay",
+    "policy": {
+      "policyNumber": "STH2700002",
+      "plan": "FAMILY",
+      "rawPlan": "FAMILY",
+      "memberName": "Meera Nair",
+      "age": 38,
+      "gender": "F",
+      "dateOfBirth": "1988-09-20",
+      "sumInsured": 500000,
+      "firstPolicyStartDate": "2023-06-01"
+    },
+    "network": false,
+    "extracted": {
+      "patient_name": "Meera Nair",
+      "age": 38,
+      "admission_date": "2027-02-14",
+      "discharge_date": "2027-02-17",
+      "diagnosis": "Typhoid fever",
+      "procedure": "Medical management",
+      "room_category": "normal",
+      "room_rate_per_day": 6000,
+      "room_days": 3,
+      "mentions_daycare": false,
+      "discharge_text": "Inpatient stay for typhoid fever.",
+      "line_items": [
+        { "particulars": "Room rent", "amount": 18000 },
+        { "particulars": "Nursing charges", "amount": 4000 },
+        { "particulars": "Doctor visit charges", "amount": 6000 },
+        { "particulars": "Pharmacy", "amount": 12000 },
+        { "particulars": "Toiletries", "amount": 1000 }
+      ],
+      "total_billed": 41000
+    },
+    "expected": {
+      "claim_type": "inpatient",
+      "decision": "partial",
+      "payable_amount": 34000,
+      "pre_m7_payable": 40000
+    }
+  },
+  {
+    "claim_id": "M7-003",
+    "description": "Day-care cataract + non-network hospital + Senior plan (20% + 15% capped at 30%) on 2027-03-20",
+    "policy": {
+      "policyNumber": "STH2700003",
+      "plan": "SENIOR",
+      "rawPlan": "SENIOR",
+      "memberName": "Suresh Iyer",
+      "age": 69,
+      "gender": "M",
+      "dateOfBirth": "1957-11-02",
+      "sumInsured": 500000,
+      "firstPolicyStartDate": "2022-01-15"
+    },
+    "network": false,
+    "extracted": {
+      "patient_name": "Suresh Iyer",
+      "age": 69,
+      "admission_date": "2027-03-20",
+      "discharge_date": "2027-03-20",
+      "diagnosis": "Cataract",
+      "procedure": "Phacoemulsification with IOL",
+      "room_category": "normal",
+      "room_rate_per_day": 9000,
+      "room_days": 1,
+      "mentions_daycare": true,
+      "discharge_text": "Day care cataract surgery performed.",
+      "line_items": [
+        { "particulars": "Room rent", "amount": 9000 },
+        { "particulars": "Surgeon fees", "amount": 25000 },
+        { "particulars": "Implant IOL", "amount": 18000 },
+        { "particulars": "Admission kit", "amount": 500 }
+      ],
+      "total_billed": 52500
+    },
+    "expected": {
+      "claim_type": "daycare",
+      "decision": "partial",
+      "payable_amount": 21000,
+      "pre_m7_payable": 24000
+    }
+  },
+  {
+    "claim_id": "M7-004",
+    "description": "Day-care chemotherapy + non-network + Smart age 61+ (10% + 15% = 25% co-pay) on 2027-04-05",
+    "policy": {
+      "policyNumber": "STH2700004",
+      "plan": "SMART",
+      "rawPlan": "SMART",
+      "memberName": "Kamla Verma",
+      "age": 63,
+      "gender": "F",
+      "dateOfBirth": "1963-08-10",
+      "sumInsured": 500000,
+      "firstPolicyStartDate": "2023-01-01"
+    },
+    "network": false,
+    "extracted": {
+      "patient_name": "Kamla Verma",
+      "age": 63,
+      "admission_date": "2027-04-05",
+      "discharge_date": "2027-04-05",
+      "diagnosis": "Lymphoma - Chemotherapy",
+      "procedure": "Chemotherapy cycle 3",
+      "room_category": "normal",
+      "room_rate_per_day": 7500,
+      "room_days": 1,
+      "mentions_daycare": true,
+      "discharge_text": "Day-care chemotherapy session completed.",
+      "line_items": [
+        { "particulars": "Room rent", "amount": 7500 },
+        { "particulars": "Doctor visit charges", "amount": 2500 },
+        { "particulars": "Pharmacy", "amount": 30000 },
+        { "particulars": "Documentation charges", "amount": 500 }
+      ],
+      "total_billed": 40500
+    },
+    "expected": {
+      "claim_type": "daycare",
+      "decision": "partial",
+      "payable_amount": 30000,
+      "pre_m7_payable": 33000
+    }
+  },
+  {
+    "claim_id": "M7-005",
+    "description": "Senior inpatient non-network ₹50,000 exact brief example (20% + 15% capped at 30% => ₹35,000)",
+    "policy": {
+      "policyNumber": "STH2700005",
+      "plan": "SENIOR",
+      "rawPlan": "SENIOR",
+      "memberName": "Harish Menon",
+      "age": 72,
+      "gender": "M",
+      "dateOfBirth": "1954-03-18",
+      "sumInsured": 500000,
+      "firstPolicyStartDate": "2021-04-01"
+    },
+    "network": false,
+    "extracted": {
+      "patient_name": "Harish Menon",
+      "age": 72,
+      "admission_date": "2027-05-10",
+      "discharge_date": "2027-05-13",
+      "diagnosis": "Pneumonia",
+      "procedure": "Medical management",
+      "room_category": "normal",
+      "room_rate_per_day": 5000,
+      "room_days": 3,
+      "mentions_daycare": false,
+      "discharge_text": "Inpatient admission for pneumonia.",
+      "line_items": [
+        { "particulars": "Room rent", "amount": 15000 },
+        { "particulars": "Nursing charges", "amount": 5000 },
+        { "particulars": "Pharmacy", "amount": 30000 }
+      ],
+      "total_billed": 50000
+    },
+    "expected": {
+      "claim_type": "inpatient",
+      "decision": "partial",
+      "payable_amount": 35000,
+      "pre_m7_payable": 40000
+    }
+  },
+  {
+    "claim_id": "M7-006",
+    "description": "Pre-2027 cutoff control: 2026-12-31 admission with non-network & same-day stays on v1_2026 rules",
+    "policy": {
+      "policyNumber": "STH2700006",
+      "plan": "SMART",
+      "rawPlan": "SMART",
+      "memberName": "Anita Rao",
+      "age": 42,
+      "gender": "F",
+      "dateOfBirth": "1984-07-11",
+      "sumInsured": 500000,
+      "firstPolicyStartDate": "2023-01-01"
+    },
+    "network": false,
+    "extracted": {
+      "patient_name": "Anita Rao",
+      "age": 42,
+      "admission_date": "2026-12-31",
+      "discharge_date": "2026-12-31",
+      "diagnosis": "Endoscopic procedure",
+      "procedure": "Upper GI endoscopy",
+      "room_category": "normal",
+      "room_rate_per_day": 10000,
+      "room_days": 1,
+      "mentions_daycare": true,
+      "discharge_text": "Day-care endoscopy on 31 Dec 2026.",
+      "line_items": [
+        { "particulars": "Room rent", "amount": 10000 },
+        { "particulars": "OT charges", "amount": 10000 },
+        { "particulars": "Pharmacy", "amount": 5000 }
+      ],
+      "total_billed": 25000
+    },
+    "expected": {
+      "claim_type": "inpatient",
+      "decision": "partial",
+      "payable_amount": 15000,
+      "pre_m7_payable": 15000
+    }
+  }
+]
