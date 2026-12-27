@@ -3,6 +3,9 @@
   "version": "2.0.0",
   "description": "Starr Health AI Claims Copilot — OCR ingestion, date-versioned deterministic rules engine (M3+M7), fraud detection, officer workbench, SOAP core adapter, and evals.",
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev:server": "tsx watch server/index.ts",
     "dev:web": "vite --config web/vite.config.ts",

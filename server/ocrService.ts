@@ -1,5 +1,7 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import { createWorker, type Worker } from 'tesseract.js';
+import { getDataDir } from './db.js';
 import { KNOWN_NETWORK_HOSPITALS } from './policyData.js';
 
 export type DocType = 'bill' | 'discharge' | 'prescription' | 'id_card' | 'lab_report' | 'other';
@@ -97,7 +99,9 @@ async function getTesseractWorker(): Promise<Worker> {
   if (tesseractWorker) return tesseractWorker;
   if (!workerInitPromise) {
     const langs = process.env.OCR_LANGS || 'eng';
-    workerInitPromise = createWorker(langs).then((w) => {
+    const cachePath = path.join(getDataDir(), 'tessdata');
+    fs.mkdirSync(cachePath, { recursive: true });
+    workerInitPromise = createWorker(langs, 1, { cachePath }).then((w) => {
       tesseractWorker = w;
       return w;
     });

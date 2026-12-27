@@ -127,3 +127,37 @@ Enabled via `ENABLE_EVAL_HOOK=true`:
    Every extracted field clicks directly to its source page in the split-pane document viewer; every bill line shows `Billed`, `Deducted`, `Payable`, and the exact policy clause; verbatim policy quotes are displayed alongside each deduction; and overrides require a logged reason.
 3. **How was M7 rolled out without breaking claims already in the queue?**
    The rules engine is versioned by `admission_date` (`v1_2026` for `< 2027-01-01`, `v2_2027` for `>= 2027-01-01`). Pre-2027 claims in the queue keep their frozen `v1_2026` rules and snapshots, verified by re-running the 20-claim 2026 gold set as a zero-regression gate before enabling `v2_2027`.
+
+---
+
+## Test Logins & Environment
+
+- **Officer Workbench UI:** No login wall required (works directly in an incognito window; actions are logged under pilot officer `priya.sharma@starrhealth.in`).
+- **Starr Health SOAP Sandbox (pre-configured via `.env.example`):**
+  - Endpoint: `https://d1zpa9eaxy19y4.cloudfront.net/core`
+  - Username: `sandbox` | Password: `starr-sandbox`
+- **Automated Eval Hook:** Enabled via `ENABLE_EVAL_HOOK=true` (`POST /api/eval/claims`, `GET /api/eval/claims/:id`).
+
+---
+
+## Feature Status
+
+| Requirement | Status | Implementation |
+|---|---|---|
+| **M1** Discovery, architecture & 5-officer rollout | Complete | [`ARCHITECTURE.md`](ARCHITECTURE.md), [`docs/ARCHITECTURE_AND_ROLLOUT.md`](docs/ARCHITECTURE_AND_ROLLOUT.md) |
+| **M2** Async OCR ingestion, classification & extraction | Complete | `server/pdfExtractor.ts`, `server/ocrService.ts`, `server/queueWorker.ts` |
+| **M3** Deterministic adjudication + clause citations | Complete | `server/rulesEngine.ts`, `server/clauseReasoner.ts`, `server/policyData.ts` |
+| **M4** Fraud & quality signals (4 planted types) | Complete | `server/fraudEngine.ts` |
+| **M5** Officer Workbench, source links & overrides | Complete | `web/src/App.tsx` |
+| **M6** SOAP core adapter (session, retries, idempotency) | Complete | `server/soapClient.ts` |
+| **M7** Change request (day-care, non-network, 1 Jan 2027 cutoff) | Complete | `server/rulesEngine.ts`, `CHANGELOG.md`, `tests/rulesEngine.test.ts`, `evals/m7_cases.json` |
+| **G1** Reproducible evals (F1, MAE, accuracy, cost, latency) | Complete | `evals/run_evals.ts`, `evals/latest_results.json` |
+| **G2** Immutable audit trail | Complete | `server/db.ts` (`audit_log`), Workbench Audit tab |
+| **Bonus** Hindi (`eng+hin`), Grounded Officer Chat, On-Prem Docker | Complete | `server/ocrService.ts`, `server/clauseReasoner.ts`, `Dockerfile`, `docker-compose.yml` |
+
+---
+
+## AI Usage Log
+
+- **Coding & Engineering Assistance:** Built using Antigravity (Gemini) for scaffolding Express/React components, diagnosing Tesseract OCR edge cases on the 20-claim gold set, writing unit tests, and configuring Vercel serverless deployment. Every policy calculation, threshold, and test assertion was verified directly against the 3 Starr Health policy PDFs, live SOAP sandbox, and `gold_set_20.json`.
+- **Runtime AI Boundary:** In production/on-prem mode (`USE_LOCAL_OCR_ONLY=true`), the copilot runs with **zero LLM calls in the financial decision path** (local Tesseract.js OCR + deterministic TypeScript rules engine + verbatim clause grounding). Optional Gemini Vision (`GEMINI_API_KEY`) is strictly limited to OCR transcription, plain-English clause summaries, and single-claim grounded officer Q&A.
